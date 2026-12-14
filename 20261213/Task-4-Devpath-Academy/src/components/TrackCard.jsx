@@ -1,9 +1,8 @@
-import { Link } from 'react-router-dom';
 import Button from './Button';
 
 /**
  * Shared card for the 4 curriculum tracks.
- * Used on Home (links to filtered Courses) and Courses (shows price/duration + Enroll).
+ * Static on Home (no navigation); interactive with price/duration and Enroll on Courses.
  */
 export default function TrackCard({ track, showMeta = false, onEnroll }) {
   const isDark = track.dark;
@@ -49,14 +48,13 @@ export default function TrackCard({ track, showMeta = false, onEnroll }) {
           </Button>
         </div>
       ) : (
-        <Link
-          to={`/courses?track=${track.category}`}
+        <span
           className={`mt-6 inline-flex items-center gap-1.5 text-xs font-semibold ${
             isDark ? 'text-amber-warm' : 'text-terracotta'
           }`}
         >
           Explore track <span aria-hidden="true">→</span>
-        </Link>
+        </span>
       )}
     </div>
   );
